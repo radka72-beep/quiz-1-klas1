@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Куиз за Първи Клас</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;padding:10px}
+.box{max-width:800px;margin:0 auto;background:#fff;border-radius:20px;padding:25px;min-height:90vh;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+h1{text-align:center;color:#764ba2;margin-bottom:5px;font-size:2em}
+.score{text-align:center;font-size:1.1em;color:#555;margin-bottom:15px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.cat{padding:25px 10px;border-radius:15px;text-align:center;cursor:pointer;color:#fff;font-weight:bold;font-size:1.1em;transition:.2s;border:none;width:100%}
+.cat:hover{transform:scale(1.04);opacity:.9}
+.c1{background:linear-gradient(135deg,#ff6b6b,#ee5a24)}
+.c2{background:linear-gradient(135deg,#4ecdc4,#2ecc71)}
+.c3{background:linear-gradient(135deg,#45b7d1,#2980b9)}
+.c4{background:linear-gradient(135deg,#f39c12,#e74c3c)}
+.sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.subb{padding:18px;border-radius:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;font-size:1em;font-weight:bold;cursor:pointer;transition:.2s}
+.subb:hover{transform:scale(1.03)}
+.inst{background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin:12px 0;font-size:1.05em}
+.area{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.sbtn{padding:12px 20px;border-radius:12px;border:none;font-size:1.3em;font-weight:bold;cursor:pointer;transition:.2s;color:#fff;background:linear-gradient(135deg,#667eea,#764ba2)}
+.sbtn:hover{transform:scale(1.08)}
+.sbtn.off{opacity:.3;pointer-events:none}
+.slots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin:12px 0;min-height:50px}
+.slot{background:#f0f0f0;border:3px dashed #ccc;border-radius:10px;padding:10px 16px;font-size:1.2em;font-weight:bold;min-width:50px;text-align:center;cursor:pointer}
+.slot.on{background:#d5f5e3;border-color:#2ecc71}
+.wbtn{padding:10px 18px;border-radius:10px;border:none;font-size:1.1em;font-weight:bold;cursor:pointer;background:#ffeaa7;color:#333;transition:.2s}
+.wbtn:hover{transform:scale(1.05)}
+.wbtn.off{opacity:.3;pointer-events:none}
+.drop{min-height:50px;background:#f9f9f9;border:3px dashed #ddd;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}
+.placed{background:linear-gradient(135deg,#a18cd1,#fbc2eb);color:#fff;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:1em}
+.placed:hover{opacity:.6}
+.mobtn{width:70px;height:70px;border-radius:15px;border:none;font-size:1.7em;font-weight:bold;cursor:pointer;color:#fff;background:linear-gradient(135deg,#667eea,#764ba2);transition:.2s;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.mobtn:hover{transform:scale(1.1)}
+.mobtn.ok{background:linear-gradient(135deg,#00b894,#00cec9)!important}
+.mobtn.no{background:linear-gradient(135deg,#e17055,#d63031)!important}
+.cbtn{width:75px;height:75px;border-radius:50%;border:none;font-size:2em;font-weight:bold;cursor:pointer;color:#fff;background:linear-gradient(135deg,#f093fb,#f5576c);transition:.2s}
+.cbtn:hover{transform:scale(1.1)}
+.big{font-size:2.5em;font-weight:900;text-align:center;margin:15px 0;color:#333}
+.cbox{background:linear-gradient(135deg,#a8edea,#fed6e3);padding:8px 22px;border-radius:14px;display:inline-block}
+.fb{text-align:center;padding:12px;border-radius:12px;font-weight:bold;font-size:1.15em;margin:10px 0}
+.fbok{background:#d5f5e3;color:#27ae60}
+.fbno{background:#fadbd8;color:#e74c3c}
+.bbtn{display:block;margin:12px auto;padding:10px 25px;border-radius:50px;border:none;font-size:1em;font-weight:bold;cursor:pointer;transition:.2s;font-family:Arial}
+.bbtn:hover{transform:scale(1.04)}
+.back{background:#aaa;color:#fff}
+.check{background:linear-gradient(135deg,#f093fb,#f5576c);color:#fff}
+.clear{background:linear-gradient(135deg,#ffa751,#ffe259);color:#333}
+.next{background:linear-gradient(135deg,#00b894,#00cec9);color:#fff}
+.prog{width:100%;height:8px;background:#eee;border-radius:5px;margin:8px 0;overflow:hidden}
+.progf{height:100%;background:linear-gradient(90deg,#00b894,#00cec9);transition:width .4s}
+.qc{text-align:center;color:#999;font-size:.9em;margin-bottom:5px}
+.szones{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.slab{padding:8px;border-radius:10px;color:#fff;font-weight:bold;text-align:center;margin-bottom:5px}
+.sp{background:#27ae60}.su{background:#f39c12}.sa{background:#e67e22}.sw{background:#3498db}
+.szone{min-height:70px;background:#f8f8f8;border:2px dashed #ddd;border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.schip{background:#fff;border:2px solid #ddd;padding:7px 13px;border-radius:8px;font-size:.9em;font-weight:bold;cursor:pointer;transition:.2s}
+.schip:hover{border-color:#764ba2;transform:scale(1.04)}
+.schip.off{opacity:.25;pointer-events:none}
+.szchip{background:#ecf0f1;padding:4px 10px;border-radius:6px;font-size:.8em;font-weight:bold;cursor:pointer}
+.szchip:hover{opacity:.5}
+.puzzle{display:grid;gap:3px;max-width:300px;margin:12px auto;background:#333;padding:3px;border-radius:10px}
+.pcell{aspect-ratio:1;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.8em;font-weight:bold;color:#fff;text-shadow:1px 1px 2px rgba(0,0,0,.3);transition:.2s}
+.pcell:hover{transform:scale(1.06)}
+.pcell.sel{box-shadow:0 0 0 4px gold}
+</style>
+</head>
+<body>
+<div class="box" id="app"></div>
+
+<script>
+let score=0,corrects=0;
+
+function render(html){document.getElementById('app').innerHTML=
+'<h1>🎮 Куиз за 1 клас</h1><div class="score">⭐ Точки: <b>'+score+'</b> | ✅ Верни: <b>'+corrects+'</b></div>'+html;}
+
+function home(){
+render(`
+<div class="cats">
+<button class="cat c1" onclick="bgMenu()">📝<br>Български език</button>
+<button class="cat c2" onclick="litMenu()">📚<br>Литература</button>
+<button class="cat c3" onclick="mathMenu()">🔢<br>Математика</button>
+<button class="cat c4" onclick="natMenu()">🌍<br>Родинознание</button>
+</div>
+`);}
+
+// === MENUS ===
+function bgMenu(){render(`
+<div class="inst">📝 Български език – избери игра:</div>
+<div class="sub">
+<button class="subb" onclick="startSyl()">🔤 Подреди срички</button>
+<button class="subb" onclick="startSent()">📄 Подреди изречение</button>
+</div>
+<button class="bbtn back" onclick="home()">🏠 Начало</button>
+`);}
+
+function litMenu(){render(`
+<div class="inst">📚 Литература – подреди пъзела!</div>
+<div class="sub">
+<button class="subb" onclick="startPuzzle()">🧩 Пъзел от приказки</button>
+</div>
+<button class="bbtn back" onclick="home()">🏠 Начало</button>
+`);}
+
+function mathMenu(){render(`
+<div class="inst">🔢 Математика – избери игра:</div>
+<div class="sub">
+<button class="subb" onclick="startAdd()">➕ Събиране</button>
+<button class="subb" onclick="startSub()">➖ Изваждане</button>
+<button class="subb" onclick="startCmp()">⚖️ Сравняване</button>
+</div>
+<button class="bbtn back" onclick="home()">🏠 Начало</button>
+`);}
+
+function natMenu(){render(`
+<div class="inst">🌍 Родинознание</div>
+<div class="sub">
+<button class="subb" onclick="startSeasons()">🌸 Свържи със сезона</button>
+</div>
+<button class="bbtn back" onclick="home()">🏠 Начало</button>
+`);}
+
+// === HELPERS ===
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function addPts(n){score+=n;corrects++}
+
+// === SYLLABLES ===
+let sylWords=[
+{w:'ябълка',s:['яб','ъл','ка']},{w:'училище',s:['у','чи','ли','ще']},
+{w:'пеперуда',s:['пе','пе','ру','да']},{w:'котенце',s:['ко','тен','це']},
+{w:'слънце',s:['слън','це']},{w:'молив',s:['мо','лив']},
+{w:'книга',s:['кни','га']},{w:'цвете',s:['цве','те']},
+{w:'куче',s:['ку','че']},{w:'зайче',s:['зай','че']}
+],sylQs,sylI,sylPicked;
+
+function startSyl(){sylQs=shuffle([...sylWords]).slice(0,5);sylI=0;showSyl()}
+
+function showSyl(){
+if(sylI>=sylQs.length){addPts(0);showEnd('Подреди срички');return}
+sylPicked=[];
+let q=sylQs[sylI],sh=shuffle(q.s.map((x,i)=>({t:x,i}))),
+h=`<div class="qc">Въпрос ${sylI+1} / ${sylQs.length}</div>
+<div class="prog"><div class="progf" style="width:${sylI/sylQs.length*100}%"></div></div>
+<div class="inst">🔤 Натисни сричките в правилен ред!</div>
+<div class="slots" id="SL">`;
+q.s.forEach((_,i)=>h+=`<div class="slot" id="sl${i}" onclick="sylRemove(${i})"></div>`);
+h+=`</div><div class="area" id="SB">`;
+sh.forEach((x,j)=>h+=`<button class="sbtn" id="sb${j}" data-t="${x.t}" data-j="${j}" onclick="sylPick(this)">${x.t}</button>`);
+h+=`</div><div id="SFB"></div>
+<button class="bbtn clear" onclick="sylClear()">🔄 Изчисти</button>
+<button class="bbtn check" onclick="sylCheck()">✅ Провери</button>
+<button class="bbtn back" onclick="bgMenu()">⬅️ Назад</button>`;
+render(h);
+}
+
+function sylPick(btn){
+let q=sylQs[sylI];
+if(sylPicked.length>=q.s.length)return;
+sylPicked.push({t:btn.dataset.t,j:btn.dataset.j});
+btn.classList.add('off');
+sylUpdate();
+}
+function sylRemove(i){
+if(i>=sylPicked.length)return;
+let r=sylPicked.splice(i,1)<a href="" class="citation-link" target="_blank" style="vertical-align: super; font-size: 0.8em; margin-left: 3px;">[0]</a>;
+document.getElementById('sb'+r.j).classList.remove('off');
+sylUpdate();
+}
+function sylUpdate(){
+let q=sylQs[sylI];
+q.s.forEach((_,i)=>{
+let el=document.getElementById('sl'+i);
+if(i<sylPicked.length){el.textContent=sylPicked[i].t;el.classList.add('on')}
+else{el.textContent='';el.classList.remove('on')}
+});
+}
+function sylClear(){
+sylPicked.forEach(x=>document.getElementById('sb'+x.j).classList.remove('off'));
+sylPicked=[];sylUpdate();document.getElementById('SFB').innerHTML='';
+}
+function sylCheck(){
+let q=sylQs[sylI],ans=sylPicked.map(x=>x.t).join('
